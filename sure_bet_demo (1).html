@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SURE BET | Football Demo</title>
+<style>
+:root{--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--gold:#f4c542;--text:#f4f7fb;--muted:#a9b5c8;--green:#21c17a;--line:#283750}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,sans-serif}
+header{background:#080d17;border-bottom:1px solid var(--line);padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
+.brand{font-size:25px;font-weight:900;letter-spacing:1px;color:var(--gold)}.tag{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:3px}
+.balance{background:var(--panel);border:1px solid var(--line);padding:10px 12px;border-radius:12px;font-weight:bold}.balance span{color:var(--gold)}
+main{max-width:980px;margin:0 auto;padding:18px 14px 90px}
+.hero{background:linear-gradient(120deg,#17263b,#101a2b);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}
+.hero h1{margin:0 0 8px;font-size:26px}.hero h1 b{color:var(--gold)}.hero p{color:var(--muted);margin:0;line-height:1.5}
+.notice{font-size:12px;color:#ffe8a0;background:#392f16;border:1px solid #695622;border-radius:10px;padding:10px 12px;margin:14px 0 20px}
+.tabs{display:flex;gap:8px;margin:18px 0}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 14px;border-radius:10px;cursor:pointer}.tab.active{background:var(--gold);color:#151515;font-weight:bold}
+.layout{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}.section-title{font-size:18px;font-weight:bold;margin:0 0 12px}
+.match{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:12px}
+.match-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:12px}.teams{font-weight:bold;line-height:1.7;margin-bottom:12px}
+.odds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.odd{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:12px 5px;color:var(--text);cursor:pointer;text-align:center}.odd small{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.odd strong{color:var(--gold);font-size:16px}.odd.selected{border-color:var(--gold);background:#3a321b}
+.slip{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;height:max-content;position:sticky;top:88px}.slip h2{margin:0 0 14px;font-size:18px}.empty{color:var(--muted);text-align:center;padding:22px 4px}.selection{background:var(--panel2);padding:12px;border-radius:10px;margin-bottom:10px}.selection button{float:right;border:0;background:transparent;color:#ff8c8c;cursor:pointer}
+label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}input{width:100%;padding:12px;background:#0b1220;color:white;border:1px solid var(--line);border-radius:9px}
+.summary{display:flex;justify-content:space-between;margin:12px 0;color:var(--muted)}.summary b{color:white}
+.primary{width:100%;background:var(--gold);color:#171717;border:0;padding:13px;border-radius:10px;font-weight:900;cursor:pointer;margin-top:8px}
+.secondary{width:100%;background:var(--panel2);color:white;border:1px solid var(--line);padding:11px;border-radius:10px;cursor:pointer;margin-top:8px}
+footer{text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding:22px}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.slip{position:static}.hero h1{font-size:23px}header{padding:12px}.brand{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">⚽ SURE BET</div><div class="tag">PREDICT • PLAY • WIN</div></div>
+ <div class="balance">Demo wallet: <span id="balance">1,000</span> credits</div>
+</header>
+<main>
+ <section class="hero"><h1>Welcome to <b>SURE BET</b></h1><p>Your football picks, your matchday excitement. Choose an outcome and try the demo bet slip.</p></section>
+ <div class="notice">DEMO ONLY — Virtual credits have no cash value. No deposits, withdrawals, or real-money betting are enabled.</div>
+ <div class="tabs"><button class="tab active" onclick="showTab('football',this)">⚽ Football</button><button class="tab" onclick="showTab('how',this)">How to play</button></div>
+ <div id="football" class="layout">
+  <section><h2 class="section-title">Demo matches</h2>
+   <div class="match"><div class="match-top"><span>Demo League</span><span>Today · 15:00</span></div><div class="teams">North City <br>South United</div><div class="odds">
+    <button class="odd" onclick="pick('North City vs South United','North City',2.10,this)"><small>1 · Home</small><strong>2.10</strong></button>
+    <button class="odd" onclick="pick('North City vs South United','Draw',3.20,this)"><small>X · Draw</small><strong>3.20</strong></button>
+    <button class="odd" onclick="pick('North City vs South United','South United',3.40,this)"><small>2 · Away</small><strong>3.40</strong></button>
+   </div></div>
+   <div class="match"><div class="match-top"><span>Demo League</span><span>Today · 17:30</span></div><div class="teams">River FC <br>Mountain Athletic</div><div class="odds">
+    <button class="odd" onclick="pick('River FC vs Mountain Athletic','River FC',1.85,this)"><small>1 · Home</small><strong>1.85</strong></button>
+    <button class="odd" onclick="pick('River FC vs Mountain Athletic','Draw',3.60,this)"><small>X · Draw</small><strong>3.60</strong></button>
+    <button class="odd" onclick="pick('River FC vs Mountain Athletic','Mountain Athletic',4.10,this)"><small>2 · Away</small><strong>4.10</strong></button>
+   </div></div>
+   <div class="match"><div class="match-top"><span>Demo Cup</span><span>Today · 20:00</span></div><div class="teams">Blue Stars <br>Golden Lions</div><div class="odds">
+    <button class="odd" onclick="pick('Blue Stars vs Golden Lions','Blue Stars',2.45,this)"><small>1 · Home</small><strong>2.45</strong></button>
+    <button class="odd" onclick="pick('Blue Stars vs Golden Lions','Draw',2.95,this)"><small>X · Draw</small><strong>2.95</strong></button>
+    <button class="odd" onclick="pick('Blue Stars vs Golden Lions','Golden Lions',2.75,this)"><small>2 · Away</small><strong>2.75</strong></button>
+   </div></div>
+  </section>
+  <aside class="slip"><h2>🎟 Bet slip <span id="count">(0)</span></h2><div id="selections"><div class="empty">Tap an odd to add a selection.</div></div>
+   <label for="stake">Demo stake (credits)</label><input id="stake" type="number" min="1" max="1000" value="10" oninput="updateSlip()">
+   <div class="summary"><span>Total odds</span><b id="totalOdds">—</b></div><div class="summary"><span>Potential return</span><b id="return">—</b></div>
+   <button class="primary" onclick="placeBet()">PLACE DEMO BET</button><button class="secondary" onclick="clearSlip()">Clear slip</button>
+   <p id="message" style="color:var(--green);font-size:13px;line-height:1.4"></p>
+  </aside>
+ </div>
+ <section id="how" style="display:none;background:var(--panel);padding:18px;border:1px solid var(--line);border-radius:14px">
+  <h2>How to play this demo</h2><ol style="line-height:1.9;color:var(--muted)"><li>Tap a match outcome and its demo odds.</li><li>Enter a virtual stake in credits.</li><li>Review your potential return.</li><li>Press Place Demo Bet to test the interface.</li></ol><p>All teams and matches are fictional. This prototype does not connect to live scores, payment providers, or a real sportsbook.</p>
+ </section>
+</main>
+<footer>SURE BET · Football demo prototype · Virtual credits only</footer>
+<script>
+let balance=1000, picks=[];
+function pick(match,outcome,odds,el){
+ const existing=picks.findIndex(p=>p.match===match);
+ if(existing>=0)picks.splice(existing,1);
+ picks.push({match,outcome,odds});
+ document.querySelectorAll('.odd').forEach(b=>b.classList.remove('selected'));
+ el.classList.add('selected');
+ render();
+}
+function render(){
+ document.getElementById('balance').textContent=balance.toLocaleString();
+ document.getElementById('count').textContent='('+picks.length+')';
+ const box=document.getElementById('selections');
+ box.innerHTML=picks.length?picks.map((p,i)=>`<div class="selection"><button onclick="removePick(${i})">×</button><b>${p.match}</b><br><small>${p.outcome} · Odds ${p.odds.toFixed(2)}</small></div>`).join(''):'<div class="empty">Tap an odd to add a selection.</div>';
+ updateSlip();
+}
+function removePick(i){picks.splice(i,1);render();document.querySelectorAll('.odd').forEach(b=>b.classList.remove('selected'))}
+function updateSlip(){let odds=picks.reduce((a,p)=>a*p.odds,1);let stake=Math.max(0,Number(document.getElementById('stake').value)||0);document.getElementById('totalOdds').textContent=picks.length?odds.toFixed(2):'—';document.getElementById('return').textContent=picks.length?(stake*odds).toFixed(2)+' credits':'—'}
+function placeBet(){let stake=Number(document.getElementById('stake').value);let msg=document.getElementById('message');if(!picks.length){msg.textContent='Please select at least one match outcome.';return}if(!Number.isFinite(stake)||stake<=0||stake>balance){msg.textContent='Enter a stake greater than 0 and within your demo balance.';return}balance-=stake;msg.textContent='Demo bet placed! This is only a practice ticket; no real match result or payout is connected.';picks=[];render();document.querySelectorAll('.odd').forEach(b=>b.classList.remove('selected'))}
+function clearSlip(){picks=[];document.getElementById('message').textContent='';render();document.querySelectorAll('.odd').forEach(b=>b.classList.remove('selected'))}
+function showTab(id,el){document.getElementById('football').style.display=id==='football'?'grid':'none';document.getElementById('how').style.display=id==='how'?'block':'none';document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));el.classList.add('active')}
+render();
+</script>
+</body>
+</html>
