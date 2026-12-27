@@ -68,18 +68,15 @@
       text-decoration: none;
     }
 
-    .brand-mark {
-      display: grid;
-      width: 40px;
-      height: 40px;
-      place-items: center;
-      border-radius: 12px;
-      background: var(--green);
-      color: var(--navy);
+    .brand-logo {
+      display: block;
+      width: 176px;
+      height: auto;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: #fff;
     }
 
-    .brand-mark svg { width: 23px; height: 23px; }
-    .brand-name { display: block; font-size: 17px; font-weight: 850; letter-spacing: .08em; }
     .brand-caption { display: block; margin-top: 1px; color: #aeb9c9; font-size: 10px; letter-spacing: .15em; }
 
     .header-nav { display: flex; align-items: center; gap: 8px; }
@@ -227,6 +224,48 @@
     .demo-notice strong { display: block; margin-bottom: 2px; font-size: 12px; }
     .demo-notice p { margin: 0; color: #77653e; font-size: 12px; line-height: 1.55; }
 
+    .wallet-services { margin: 0 0 29px; }
+    .wallet-services-heading { margin-bottom: 12px; }
+    .wallet-services-heading h2 { margin: 0; font-size: 17px; letter-spacing: -.02em; }
+    .wallet-services-heading p { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
+    .wallet-services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .wallet-service {
+      display: flex;
+      min-width: 0;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--surface);
+    }
+    .wallet-service-icon {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      place-items: center;
+      border-radius: 10px;
+      background: #f0f4f7;
+      color: #526174;
+      font-size: 16px;
+    }
+    .wallet-service-content { min-width: 0; flex: 1; }
+    .wallet-service h3 { margin: 0; font-size: 12px; }
+    .wallet-service p { min-height: 34px; margin: 4px 0 10px; color: var(--muted); font-size: 10px; line-height: 1.55; }
+    .backend-required {
+      width: 100%;
+      min-height: 32px;
+      padding: 6px 8px;
+      border: 1px solid #e2e7ec;
+      border-radius: 8px;
+      background: #f5f7f9;
+      color: #798697;
+      cursor: not-allowed;
+      font-size: 9px;
+      font-weight: 750;
+    }
+
     .content-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(290px, .85fr); align-items: start; gap: 22px; }
     .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 0 0 15px; }
     .section-heading h2 { margin: 0; font-size: 20px; letter-spacing: -.025em; }
@@ -336,8 +375,7 @@
 
     @media (max-width: 680px) {
       .header-inner { width: min(100% - 28px, 560px); min-height: 66px; gap: 10px; }
-      .brand-mark { width: 36px; height: 36px; }
-      .brand-name { font-size: 14px; }
+      .brand-logo { width: 145px; }
       .brand-caption { font-size: 8px; }
       .header-nav { display: none; }
       .wallet { gap: 7px; padding: 6px 8px; }
@@ -352,6 +390,8 @@
       .hero-match { justify-content: center; gap: 24px; }
       .hero-card-note { margin-top: 11px; }
       .demo-notice { margin: 15px 0 22px; padding: 12px; }
+      .wallet-services-grid { grid-template-columns: 1fr; }
+      .wallet-service p { min-height: 0; }
       .content-grid { grid-template-columns: 1fr; }
       .slip-card { position: static; }
       .section-heading h2 { font-size: 18px; }
@@ -376,13 +416,10 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#" aria-label="SURE BET demo home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
-            <path d="m12 7 3 2.2-1.1 3.5h-3.8L9 9.2 12 7Zm-3 2.2-3.1-.8m1.3 7.3 2.9-2m6.9 2-2.9-2m1.8-4.9 3.1-.8m-8.1 8.4.6 3.4m3.8 0 .6-3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+        <span>
+          <img class="brand-logo" src="sure-bet-logo.svg" alt="SURE BET">
+          <span class="brand-caption">FOOTBALL PICKS DEMO</span>
         </span>
-        <span><span class="brand-name">SURE BET</span><span class="brand-caption">FOOTBALL PICKS DEMO</span></span>
       </a>
 
       <nav class="header-nav" aria-label="Main navigation" role="tablist">
@@ -423,6 +460,39 @@
       <span class="notice-icon" aria-hidden="true">i</span>
       <div><strong>Demo only — no real money involved</strong><p>All fixtures and odds are fictional. Credits have no cash value; there are no deposits, withdrawals, or payouts.</p></div>
     </aside>
+
+    <section class="wallet-services" aria-labelledby="wallet-services-title">
+      <div class="wallet-services-heading">
+        <h2 id="wallet-services-title">Wallet services</h2>
+        <p>These features are unavailable until a secure, licensed backend is connected. No money is moved on this demo.</p>
+      </div>
+      <div class="wallet-services-grid">
+        <article class="wallet-service">
+          <span class="wallet-service-icon" aria-hidden="true">＋</span>
+          <div class="wallet-service-content">
+            <h3>Deposit</h3>
+            <p>Add funds to a wallet through an approved payment provider.</p>
+            <button class="backend-required" type="button" disabled aria-describedby="wallet-services-title">Requires backend</button>
+          </div>
+        </article>
+        <article class="wallet-service">
+          <span class="wallet-service-icon" aria-hidden="true">↗</span>
+          <div class="wallet-service-content">
+            <h3>Withdraw</h3>
+            <p>Request a withdrawal with secure account and payment checks.</p>
+            <button class="backend-required" type="button" disabled aria-describedby="wallet-services-title">Requires backend</button>
+          </div>
+        </article>
+        <article class="wallet-service">
+          <span class="wallet-service-icon" aria-hidden="true">◈</span>
+          <div class="wallet-service-content">
+            <h3>Payouts</h3>
+            <p>Settle eligible bets and issue verified payouts securely.</p>
+            <button class="backend-required" type="button" disabled aria-describedby="wallet-services-title">Requires backend</button>
+          </div>
+        </article>
+      </div>
+    </section>
 
     <section id="fixtures-panel" role="tabpanel" aria-labelledby="fixtures-tab">
       <div class="content-grid">
