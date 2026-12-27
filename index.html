@@ -1,95 +1,671 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SURE BET | Football Demo</title>
-<style>
-:root{--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--gold:#f4c542;--text:#f4f7fb;--muted:#a9b5c8;--green:#21c17a;--line:#283750}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,sans-serif}
-header{background:#080d17;border-bottom:1px solid var(--line);padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
-.brand{font-size:25px;font-weight:900;letter-spacing:1px;color:var(--gold)}.tag{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:3px}
-.balance{background:var(--panel);border:1px solid var(--line);padding:10px 12px;border-radius:12px;font-weight:bold}.balance span{color:var(--gold)}
-main{max-width:980px;margin:0 auto;padding:18px 14px 90px}
-.hero{background:linear-gradient(120deg,#17263b,#101a2b);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}
-.hero h1{margin:0 0 8px;font-size:26px}.hero h1 b{color:var(--gold)}.hero p{color:var(--muted);margin:0;line-height:1.5}
-.notice{font-size:12px;color:#ffe8a0;background:#392f16;border:1px solid #695622;border-radius:10px;padding:10px 12px;margin:14px 0 20px}
-.tabs{display:flex;gap:8px;margin:18px 0}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 14px;border-radius:10px;cursor:pointer}.tab.active{background:var(--gold);color:#151515;font-weight:bold}
-.layout{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}.section-title{font-size:18px;font-weight:bold;margin:0 0 12px}
-.match{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:12px}
-.match-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:12px}.teams{font-weight:bold;line-height:1.7;margin-bottom:12px}
-.odds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.odd{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:12px 5px;color:var(--text);cursor:pointer;text-align:center}.odd small{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.odd strong{color:var(--gold);font-size:16px}.odd.selected{border-color:var(--gold);background:#3a321b}
-.slip{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;height:max-content;position:sticky;top:88px}.slip h2{margin:0 0 14px;font-size:18px}.empty{color:var(--muted);text-align:center;padding:22px 4px}.selection{background:var(--panel2);padding:12px;border-radius:10px;margin-bottom:10px}.selection button{float:right;border:0;background:transparent;color:#ff8c8c;cursor:pointer}
-label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}input{width:100%;padding:12px;background:#0b1220;color:white;border:1px solid var(--line);border-radius:9px}
-.summary{display:flex;justify-content:space-between;margin:12px 0;color:var(--muted)}.summary b{color:white}
-.primary{width:100%;background:var(--gold);color:#171717;border:0;padding:13px;border-radius:10px;font-weight:900;cursor:pointer;margin-top:8px}
-.secondary{width:100%;background:var(--panel2);color:white;border:1px solid var(--line);padding:11px;border-radius:10px;cursor:pointer;margin-top:8px}
-footer{text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding:22px}
-@media(max-width:700px){.layout{grid-template-columns:1fr}.slip{position:static}.hero h1{font-size:23px}header{padding:12px}.brand{font-size:21px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore a polished football match-picks demo using fictional fixtures and virtual credits.">
+  <meta name="theme-color" content="#101b2d">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>SURE BET | Football Picks Demo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #142033;
+      --muted: #68768a;
+      --line: #e2e8ef;
+      --surface: #ffffff;
+      --canvas: #f4f7fa;
+      --navy: #101b2d;
+      --navy-soft: #1a2940;
+      --green: #b8f36a;
+      --green-dark: #264d16;
+      --gold: #e7b64c;
+      --danger: #a34040;
+      --shadow: 0 14px 38px rgb(18 32 51 / 8%);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, input:focus-visible {
+      outline: 3px solid #6cae32;
+      outline-offset: 3px;
+    }
+
+    .site-header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid rgb(255 255 255 / 9%);
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .header-inner {
+      display: flex;
+      width: min(1160px, calc(100% - 40px));
+      min-height: 76px;
+      margin: 0 auto;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--green);
+      color: var(--navy);
+    }
+
+    .brand-mark svg { width: 23px; height: 23px; }
+    .brand-name { display: block; font-size: 17px; font-weight: 850; letter-spacing: .08em; }
+    .brand-caption { display: block; margin-top: 1px; color: #aeb9c9; font-size: 10px; letter-spacing: .15em; }
+
+    .header-nav { display: flex; align-items: center; gap: 8px; }
+    .nav-tab {
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #c4ceda;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 650;
+      transition: background .18s ease, color .18s ease;
+    }
+    .nav-tab:hover, .nav-tab[aria-selected="true"] { background: rgb(255 255 255 / 9%); color: #fff; }
+
+    .wallet {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border: 1px solid rgb(255 255 255 / 13%);
+      border-radius: 12px;
+      background: rgb(255 255 255 / 5%);
+    }
+    .wallet-icon {
+      display: grid;
+      width: 31px;
+      height: 31px;
+      place-items: center;
+      border-radius: 9px;
+      background: rgb(184 243 106 / 15%);
+      color: var(--green);
+      font-size: 15px;
+    }
+    .wallet-label { display: block; color: #aeb9c9; font-size: 10px; line-height: 1.2; }
+    .wallet-value { display: block; margin-top: 2px; font-size: 13px; font-weight: 750; }
+    .wallet-value span { color: var(--green); }
+
+    main { width: min(1160px, calc(100% - 40px)); margin: 0 auto; padding: 34px 0 64px; }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 255px;
+      overflow: hidden;
+      grid-template-columns: 1.25fr .75fr;
+      align-items: center;
+      gap: 30px;
+      padding: 38px 42px;
+      border: 1px solid #26364d;
+      border-radius: 22px;
+      background:
+        radial-gradient(ellipse at 85% 12%, rgb(184 243 106 / 13%), transparent 35%),
+        linear-gradient(118deg, #142238, #0e1929 70%);
+      box-shadow: 0 18px 44px rgb(16 27 45 / 14%);
+      color: #fff;
+    }
+    .hero::after {
+      position: absolute;
+      right: 28%;
+      bottom: -95px;
+      width: 310px;
+      height: 190px;
+      border: 1px solid rgb(184 243 106 / 9%);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 7px; height: 7px; border-radius: 50%; background: currentColor; content: ""; }
+    .hero h1 { max-width: 560px; margin: 13px 0 10px; font-size: clamp(32px, 4.1vw, 48px); letter-spacing: -.045em; line-height: 1.08; }
+    .hero p { max-width: 510px; margin: 0; color: #bac5d4; font-size: 15px; line-height: 1.7; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .hero-link {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 16px;
+      border: 1px solid rgb(255 255 255 / 18%);
+      border-radius: 10px;
+      appearance: none;
+      background: transparent;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .hero-link:hover { transform: translateY(-1px); background: rgb(255 255 255 / 8%); }
+    .hero-link.primary { border-color: var(--green); background: var(--green); color: #15220e; }
+    .hero-link.primary:hover { background: #c9fb8c; }
+
+    .hero-card {
+      position: relative;
+      z-index: 1;
+      max-width: 320px;
+      justify-self: end;
+      padding: 18px;
+      border: 1px solid rgb(255 255 255 / 12%);
+      border-radius: 16px;
+      background: rgb(255 255 255 / 5%);
+      backdrop-filter: blur(8px);
+    }
+    .hero-card-label { color: #aeb9c9; font-size: 10px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    .hero-match { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+    .hero-team { display: flex; min-width: 88px; flex-direction: column; align-items: center; gap: 8px; color: #eef2f6; font-size: 11px; font-weight: 650; text-align: center; }
+    .team-crest {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid rgb(255 255 255 / 11%);
+      border-radius: 13px;
+      background: #25364d;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 850;
+    }
+    .hero-vs { color: #8390a1; font-size: 11px; font-weight: 800; }
+    .hero-card-note { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgb(255 255 255 / 10%); color: #aeb9c9; font-size: 11px; text-align: center; }
+
+    .demo-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin: 20px 0 27px;
+      padding: 14px 17px;
+      border: 1px solid #ead9ab;
+      border-radius: 12px;
+      background: #fffaf0;
+      color: #604a19;
+    }
+    .notice-icon { display: grid; width: 22px; height: 22px; flex: 0 0 22px; place-items: center; border-radius: 50%; background: #f4e7c3; font-size: 12px; font-weight: 850; }
+    .demo-notice strong { display: block; margin-bottom: 2px; font-size: 12px; }
+    .demo-notice p { margin: 0; color: #77653e; font-size: 12px; line-height: 1.55; }
+
+    .content-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(290px, .85fr); align-items: start; gap: 22px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 0 0 15px; }
+    .section-heading h2 { margin: 0; font-size: 20px; letter-spacing: -.025em; }
+    .section-heading p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+    .fixture-count { padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .05em; white-space: nowrap; }
+
+    .match-card {
+      margin-bottom: 13px;
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--surface);
+      box-shadow: 0 3px 12px rgb(18 32 51 / 3%);
+      transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+    }
+    .match-card:hover { transform: translateY(-1px); border-color: #ccd6e0; box-shadow: var(--shadow); }
+    .match-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 13px; border-bottom: 1px solid #edf0f4; }
+    .league-label { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 11px; font-weight: 650; }
+    .league-dot { width: 7px; height: 7px; border-radius: 2px; background: var(--gold); transform: rotate(45deg); }
+    .kickoff { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+    .teams-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 13px; padding: 17px 0 15px; }
+    .team-side { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 750; }
+    .team-side.away { justify-content: flex-end; text-align: right; }
+    .club-badge { display: grid; width: 36px; height: 36px; flex: 0 0 36px; place-items: center; border: 1px solid #e8edf2; border-radius: 11px; background: #f6f8fa; color: #4c5a6d; font-size: 10px; font-weight: 850; }
+    .match-vs { color: #9aa5b3; font-size: 10px; font-weight: 800; letter-spacing: .08em; }
+    .odds-label { margin: 0 0 7px; color: #8b97a6; font-size: 9px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .odds-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .odd-button {
+      display: flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 8px 10px;
+      border: 1px solid #e6ebf0;
+      border-radius: 9px;
+      background: #f8fafb;
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color .16s ease, background .16s ease, color .16s ease;
+    }
+    .odd-button:hover { border-color: #c4d6af; background: #f3f8ed; }
+    .odd-button.selected { border-color: #7aaf43; background: #f0f8e8; color: var(--green-dark); box-shadow: inset 0 0 0 1px #7aaf43; }
+    .odd-name { font-size: 10px; font-weight: 650; }
+    .odd-value { color: var(--ink); font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .odd-button.selected .odd-value { color: var(--green-dark); }
+
+    .slip-card { position: sticky; top: 98px; padding: 19px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); box-shadow: var(--shadow); }
+    .slip-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .slip-heading h2 { margin: 0; font-size: 17px; letter-spacing: -.02em; }
+    .selection-count { display: grid; min-width: 25px; height: 25px; padding: 0 6px; place-items: center; border-radius: 8px; background: #edf5e5; color: var(--green-dark); font-size: 11px; font-weight: 800; }
+    .selection-list { margin: 14px 0; }
+    .empty-state { padding: 19px 12px; border: 1px dashed #d6dee7; border-radius: 11px; color: var(--muted); font-size: 12px; line-height: 1.6; text-align: center; }
+    .empty-icon { display: block; margin-bottom: 5px; color: #95a1af; font-size: 19px; }
+    .slip-pick { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; padding: 11px; border: 1px solid #e7ecf1; border-radius: 10px; background: #fafbfc; }
+    .pick-match { display: block; font-size: 11px; font-weight: 750; }
+    .pick-outcome { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .remove-pick { width: 26px; height: 26px; flex: 0 0 26px; border: 0; border-radius: 7px; background: transparent; color: #8995a3; cursor: pointer; font-size: 17px; line-height: 1; }
+    .remove-pick:hover { background: #fceeee; color: var(--danger); }
+
+    .form-label { display: block; margin: 16px 0 6px; color: #4f5e71; font-size: 11px; font-weight: 700; }
+    .stake-hint { display: block; text-align: left; }
+    .stake-field { display: flex; align-items: center; gap: 9px; padding: 0 11px; border: 1px solid #dce3ea; border-radius: 9px; background: #fff; }
+    .stake-field:focus-within { border-color: #6cae32; box-shadow: 0 0 0 3px rgb(108 174 50 / 12%); }
+    .stake-field span { color: #8793a2; font-size: 11px; font-weight: 700; }
+    .stake-field input { width: 100%; min-width: 0; padding: 11px 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 13px; font-weight: 750; }
+    .stake-field input:focus-visible { outline: 0; }
+    .slip-summary { margin: 14px 0; padding: 12px 0; border-top: 1px solid #edf0f4; border-bottom: 1px solid #edf0f4; }
+    .summary-row { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 11px; }
+    .summary-row + .summary-row { margin-top: 9px; }
+    .summary-row strong { color: var(--ink); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .summary-row.return-row strong { color: var(--green-dark); }
+    .action-button { width: 100%; min-height: 44px; border: 0; border-radius: 9px; cursor: pointer; font-size: 11px; font-weight: 850; letter-spacing: .04em; transition: transform .16s ease, background .16s ease; }
+    .action-button:hover { transform: translateY(-1px); }
+    .place-button { background: var(--navy); color: #fff; }
+    .place-button:hover { background: #1a2a42; }
+    .clear-button { margin-top: 7px; background: transparent; color: var(--muted); }
+    .clear-button:hover { background: #f3f5f7; }
+    .slip-message { min-height: 18px; margin: 10px 0 0; color: var(--green-dark); font-size: 10px; line-height: 1.5; }
+    .slip-message.error { color: var(--danger); }
+    .responsible-note { margin: 12px 0 0; color: #8b97a6; font-size: 9px; line-height: 1.5; text-align: center; }
+
+    .how-card { padding: 27px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); box-shadow: 0 3px 12px rgb(18 32 51 / 3%); }
+    .how-card h2 { margin: 0; font-size: 21px; letter-spacing: -.03em; }
+    .how-card h2:focus { outline: none; }
+    .how-intro { margin: 7px 0 20px; color: var(--muted); font-size: 13px; }
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .how-demo-note { margin-top: 20px; text-align: left; }
+    .step { padding: 16px; border: 1px solid #e8edf2; border-radius: 12px; background: #fafbfc; }
+    .step-number { display: grid; width: 28px; height: 28px; margin-bottom: 13px; place-items: center; border-radius: 9px; background: #edf5e5; color: var(--green-dark); font-size: 11px; font-weight: 850; }
+    .step h3 { margin: 0 0 5px; font-size: 12px; }
+    .step p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    [hidden] { display: none !important; }
+
+    footer { border-top: 1px solid var(--line); background: #fff; }
+    .footer-inner { display: flex; width: min(1160px, calc(100% - 40px)); min-height: 66px; margin: 0 auto; align-items: center; justify-content: space-between; gap: 14px; color: var(--muted); font-size: 10px; }
+    .footer-brand { color: var(--ink); font-weight: 800; letter-spacing: .08em; }
+    .footer-tagline { font-weight: 500; letter-spacing: 0; }
+    .footer-disclaimer { text-align: right; }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr .65fr; padding: 32px; }
+      .content-grid { grid-template-columns: minmax(0, 1.4fr) minmax(265px, .9fr); gap: 15px; }
+      .slip-card { padding: 15px; }
+      .odd-button { align-items: flex-start; flex-direction: column; justify-content: center; gap: 2px; }
+    }
+
+    @media (max-width: 680px) {
+      .header-inner { width: min(100% - 28px, 560px); min-height: 66px; gap: 10px; }
+      .brand-mark { width: 36px; height: 36px; }
+      .brand-name { font-size: 14px; }
+      .brand-caption { font-size: 8px; }
+      .header-nav { display: none; }
+      .wallet { gap: 7px; padding: 6px 8px; }
+      .wallet-icon { width: 27px; height: 27px; }
+      .wallet-label { font-size: 9px; }
+      .wallet-value { font-size: 11px; }
+      main { width: min(100% - 28px, 560px); padding: 20px 0 42px; }
+      .hero { grid-template-columns: 1fr; gap: 22px; padding: 27px 23px; border-radius: 17px; }
+      .hero h1 { font-size: 35px; }
+      .hero p { font-size: 13px; }
+      .hero-card { width: 100%; max-width: none; justify-self: stretch; }
+      .hero-match { justify-content: center; gap: 24px; }
+      .hero-card-note { margin-top: 11px; }
+      .demo-notice { margin: 15px 0 22px; padding: 12px; }
+      .content-grid { grid-template-columns: 1fr; }
+      .slip-card { position: static; }
+      .section-heading h2 { font-size: 18px; }
+      .match-card { padding: 14px; }
+      .team-side { gap: 7px; font-size: 11px; }
+      .club-badge { width: 32px; height: 32px; flex-basis: 32px; }
+      .odd-button { min-height: 45px; align-items: center; flex-direction: row; padding: 7px; }
+      .odd-name { font-size: 9px; }
+      .odd-value { font-size: 11px; }
+      .steps { grid-template-columns: 1fr; }
+      .how-card { padding: 20px; }
+      .footer-inner { width: min(100% - 28px, 560px); min-height: 72px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 3px; }
+      .footer-disclaimer { text-align: left; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
-<header>
- <div><div class="brand">⚽ SURE BET</div><div class="tag">PREDICT • PLAY • WIN</div></div>
- <div class="balance">Demo wallet: <span id="balance">1,000</span> credits</div>
-</header>
-<main>
- <section class="hero"><h1>Welcome to <b>SURE BET</b></h1><p>Your football picks, your matchday excitement. Choose an outcome and try the demo bet slip.</p></section>
- <div class="notice">DEMO ONLY — Virtual credits have no cash value. No deposits, withdrawals, or real-money betting are enabled.</div>
- <div class="tabs"><button class="tab active" onclick="showTab('football',this)">⚽ Football</button><button class="tab" onclick="showTab('how',this)">How to play</button></div>
- <div id="football" class="layout">
-  <section><h2 class="section-title">Demo matches</h2>
-   <div class="match"><div class="match-top"><span>Demo League</span><span>Today · 15:00</span></div><div class="teams">North City <br>South United</div><div class="odds">
-    <button class="odd" onclick="pick('North City vs South United','North City',2.10,this)"><small>1 · Home</small><strong>2.10</strong></button>
-    <button class="odd" onclick="pick('North City vs South United','Draw',3.20,this)"><small>X · Draw</small><strong>3.20</strong></button>
-    <button class="odd" onclick="pick('North City vs South United','South United',3.40,this)"><small>2 · Away</small><strong>3.40</strong></button>
-   </div></div>
-   <div class="match"><div class="match-top"><span>Demo League</span><span>Today · 17:30</span></div><div class="teams">River FC <br>Mountain Athletic</div><div class="odds">
-    <button class="odd" onclick="pick('River FC vs Mountain Athletic','River FC',1.85,this)"><small>1 · Home</small><strong>1.85</strong></button>
-    <button class="odd" onclick="pick('River FC vs Mountain Athletic','Draw',3.60,this)"><small>X · Draw</small><strong>3.60</strong></button>
-    <button class="odd" onclick="pick('River FC vs Mountain Athletic','Mountain Athletic',4.10,this)"><small>2 · Away</small><strong>4.10</strong></button>
-   </div></div>
-   <div class="match"><div class="match-top"><span>Demo Cup</span><span>Today · 20:00</span></div><div class="teams">Blue Stars <br>Golden Lions</div><div class="odds">
-    <button class="odd" onclick="pick('Blue Stars vs Golden Lions','Blue Stars',2.45,this)"><small>1 · Home</small><strong>2.45</strong></button>
-    <button class="odd" onclick="pick('Blue Stars vs Golden Lions','Draw',2.95,this)"><small>X · Draw</small><strong>2.95</strong></button>
-    <button class="odd" onclick="pick('Blue Stars vs Golden Lions','Golden Lions',2.75,this)"><small>2 · Away</small><strong>2.75</strong></button>
-   </div></div>
-  </section>
-  <aside class="slip"><h2>🎟 Bet slip <span id="count">(0)</span></h2><div id="selections"><div class="empty">Tap an odd to add a selection.</div></div>
-   <label for="stake">Demo stake (credits)</label><input id="stake" type="number" min="1" max="1000" value="10" oninput="updateSlip()">
-   <div class="summary"><span>Total odds</span><b id="totalOdds">—</b></div><div class="summary"><span>Potential return</span><b id="return">—</b></div>
-   <button class="primary" onclick="placeBet()">PLACE DEMO BET</button><button class="secondary" onclick="clearSlip()">Clear slip</button>
-   <p id="message" style="color:var(--green);font-size:13px;line-height:1.4"></p>
-  </aside>
- </div>
- <section id="how" style="display:none;background:var(--panel);padding:18px;border:1px solid var(--line);border-radius:14px">
-  <h2>How to play this demo</h2><ol style="line-height:1.9;color:var(--muted)"><li>Tap a match outcome and its demo odds.</li><li>Enter a virtual stake in credits.</li><li>Review your potential return.</li><li>Press Place Demo Bet to test the interface.</li></ol><p>All teams and matches are fictional. This prototype does not connect to live scores, payment providers, or a real sportsbook.</p>
- </section>
-</main>
-<footer>SURE BET · Football demo prototype · Virtual credits only</footer>
-<script>
-let balance=1000, picks=[];
-function pick(match,outcome,odds,el){
- const existing=picks.findIndex(p=>p.match===match);
- if(existing>=0)picks.splice(existing,1);
- picks.push({match,outcome,odds});
- document.querySelectorAll('.odd').forEach(b=>b.classList.remove('selected'));
- el.classList.add('selected');
- render();
-}
-function render(){
- document.getElementById('balance').textContent=balance.toLocaleString();
- document.getElementById('count').textContent='('+picks.length+')';
- const box=document.getElementById('selections');
- box.innerHTML=picks.length?picks.map((p,i)=>`<div class="selection"><button onclick="removePick(${i})">×</button><b>${p.match}</b><br><small>${p.outcome} · Odds ${p.odds.toFixed(2)}</small></div>`).join(''):'<div class="empty">Tap an odd to add a selection.</div>';
- updateSlip();
-}
-function removePick(i){picks.splice(i,1);render();document.querySelectorAll('.odd').forEach(b=>b.classList.remove('selected'))}
-function updateSlip(){let odds=picks.reduce((a,p)=>a*p.odds,1);let stake=Math.max(0,Number(document.getElementById('stake').value)||0);document.getElementById('totalOdds').textContent=picks.length?odds.toFixed(2):'—';document.getElementById('return').textContent=picks.length?(stake*odds).toFixed(2)+' credits':'—'}
-function placeBet(){let stake=Number(document.getElementById('stake').value);let msg=document.getElementById('message');if(!picks.length){msg.textContent='Please select at least one match outcome.';return}if(!Number.isFinite(stake)||stake<=0||stake>balance){msg.textContent='Enter a stake greater than 0 and within your demo balance.';return}balance-=stake;msg.textContent='Demo bet placed! This is only a practice ticket; no real match result or payout is connected.';picks=[];render();document.querySelectorAll('.odd').forEach(b=>b.classList.remove('selected'))}
-function clearSlip(){picks=[];document.getElementById('message').textContent='';render();document.querySelectorAll('.odd').forEach(b=>b.classList.remove('selected'))}
-function showTab(id,el){document.getElementById('football').style.display=id==='football'?'grid':'none';document.getElementById('how').style.display=id==='how'?'block':'none';document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));el.classList.add('active')}
-render();
-</script>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="SURE BET demo home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
+            <path d="m12 7 3 2.2-1.1 3.5h-3.8L9 9.2 12 7Zm-3 2.2-3.1-.8m1.3 7.3 2.9-2m6.9 2-2.9-2m1.8-4.9 3.1-.8m-8.1 8.4.6 3.4m3.8 0 .6-3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span><span class="brand-name">SURE BET</span><span class="brand-caption">FOOTBALL PICKS DEMO</span></span>
+      </a>
+
+      <nav class="header-nav" aria-label="Main navigation" role="tablist">
+        <button class="nav-tab" id="fixtures-tab" type="button" role="tab" aria-selected="true" aria-controls="fixtures-panel">Fixtures</button>
+        <button class="nav-tab" id="how-tab" type="button" role="tab" aria-selected="false" aria-controls="how-panel" tabindex="-1">How it works</button>
+      </nav>
+
+      <div class="wallet" aria-label="Demo wallet balance">
+        <span class="wallet-icon" aria-hidden="true">◈</span>
+        <span><span class="wallet-label">DEMO BALANCE</span><span class="wallet-value"><span id="balance">1,000</span> credits</span></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <span class="eyebrow">A better way to enjoy matchday</span>
+        <h1 id="hero-title">Your matchday.<br>Your picks.</h1>
+        <p>Explore fictional fixtures, make your picks, and test the bet slip with virtual credits. Just for fun, with no real-money play.</p>
+        <div class="hero-actions">
+          <a class="hero-link primary" href="#fixtures-panel">Explore fixtures <span aria-hidden="true">&nbsp;→</span></a>
+          <button class="hero-link" type="button" data-open-how>How it works</button>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Example fictional match">
+        <div class="hero-card-label">A sample match · Demo league</div>
+        <div class="hero-match">
+          <div class="hero-team"><span class="team-crest">NC</span><span>North City</span></div>
+          <span class="hero-vs">VS</span>
+          <div class="hero-team"><span class="team-crest">SU</span><span>South United</span></div>
+        </div>
+        <div class="hero-card-note">Fictional teams and sample odds</div>
+      </div>
+    </section>
+
+    <aside class="demo-notice" aria-label="Important demo information">
+      <span class="notice-icon" aria-hidden="true">i</span>
+      <div><strong>Demo only — no real money involved</strong><p>All fixtures and odds are fictional. Credits have no cash value; there are no deposits, withdrawals, or payouts.</p></div>
+    </aside>
+
+    <section id="fixtures-panel" role="tabpanel" aria-labelledby="fixtures-tab">
+      <div class="content-grid">
+        <div>
+          <div class="section-heading">
+            <div><h2>Today's fixtures</h2><p>Choose an outcome to add it to your demo slip.</p></div>
+            <span class="fixture-count">3 DEMO MATCHES</span>
+          </div>
+
+          <article class="match-card">
+            <div class="match-meta"><span class="league-label"><span class="league-dot" aria-hidden="true"></span>Demo League</span><time class="kickoff">15:00 kickoff</time></div>
+            <div class="teams-row">
+              <div class="team-side"><span class="club-badge" aria-hidden="true">NC</span><span>North City</span></div>
+              <span class="match-vs">VS</span>
+              <div class="team-side away"><span>South United</span><span class="club-badge" aria-hidden="true">SU</span></div>
+            </div>
+            <p class="odds-label">Match outcome</p>
+            <div class="odds-grid">
+              <button class="odd-button" type="button" data-match="north-south" data-match-label="North City vs South United" data-outcome="North City" data-odds="2.10" aria-pressed="false"><span class="odd-name">1 · Home</span><span class="odd-value">2.10</span></button>
+              <button class="odd-button" type="button" data-match="north-south" data-match-label="North City vs South United" data-outcome="Draw" data-odds="3.20" aria-pressed="false"><span class="odd-name">X · Draw</span><span class="odd-value">3.20</span></button>
+              <button class="odd-button" type="button" data-match="north-south" data-match-label="North City vs South United" data-outcome="South United" data-odds="3.40" aria-pressed="false"><span class="odd-name">2 · Away</span><span class="odd-value">3.40</span></button>
+            </div>
+          </article>
+
+          <article class="match-card">
+            <div class="match-meta"><span class="league-label"><span class="league-dot" aria-hidden="true"></span>Demo League</span><time class="kickoff">17:30 kickoff</time></div>
+            <div class="teams-row">
+              <div class="team-side"><span class="club-badge" aria-hidden="true">RF</span><span>River FC</span></div>
+              <span class="match-vs">VS</span>
+              <div class="team-side away"><span>Mountain Athletic</span><span class="club-badge" aria-hidden="true">MA</span></div>
+            </div>
+            <p class="odds-label">Match outcome</p>
+            <div class="odds-grid">
+              <button class="odd-button" type="button" data-match="river-mountain" data-match-label="River FC vs Mountain Athletic" data-outcome="River FC" data-odds="1.85" aria-pressed="false"><span class="odd-name">1 · Home</span><span class="odd-value">1.85</span></button>
+              <button class="odd-button" type="button" data-match="river-mountain" data-match-label="River FC vs Mountain Athletic" data-outcome="Draw" data-odds="3.60" aria-pressed="false"><span class="odd-name">X · Draw</span><span class="odd-value">3.60</span></button>
+              <button class="odd-button" type="button" data-match="river-mountain" data-match-label="River FC vs Mountain Athletic" data-outcome="Mountain Athletic" data-odds="4.10" aria-pressed="false"><span class="odd-name">2 · Away</span><span class="odd-value">4.10</span></button>
+            </div>
+          </article>
+
+          <article class="match-card">
+            <div class="match-meta"><span class="league-label"><span class="league-dot" aria-hidden="true"></span>Demo Cup</span><time class="kickoff">20:00 kickoff</time></div>
+            <div class="teams-row">
+              <div class="team-side"><span class="club-badge" aria-hidden="true">BS</span><span>Blue Stars</span></div>
+              <span class="match-vs">VS</span>
+              <div class="team-side away"><span>Golden Lions</span><span class="club-badge" aria-hidden="true">GL</span></div>
+            </div>
+            <p class="odds-label">Match outcome</p>
+            <div class="odds-grid">
+              <button class="odd-button" type="button" data-match="blue-golden" data-match-label="Blue Stars vs Golden Lions" data-outcome="Blue Stars" data-odds="2.45" aria-pressed="false"><span class="odd-name">1 · Home</span><span class="odd-value">2.45</span></button>
+              <button class="odd-button" type="button" data-match="blue-golden" data-match-label="Blue Stars vs Golden Lions" data-outcome="Draw" data-odds="2.95" aria-pressed="false"><span class="odd-name">X · Draw</span><span class="odd-value">2.95</span></button>
+              <button class="odd-button" type="button" data-match="blue-golden" data-match-label="Blue Stars vs Golden Lions" data-outcome="Golden Lions" data-odds="2.75" aria-pressed="false"><span class="odd-name">2 · Away</span><span class="odd-value">2.75</span></button>
+            </div>
+          </article>
+        </div>
+
+        <aside class="slip-card" aria-labelledby="slip-title">
+          <div class="slip-heading"><h2 id="slip-title">Your demo slip</h2><span class="selection-count" id="count" aria-label="0 selections">0</span></div>
+          <div class="selection-list" id="selections" aria-live="polite">
+            <div class="empty-state"><span class="empty-icon" aria-hidden="true">＋</span>Your selections will appear here.<br>Choose an outcome to get started.</div>
+          </div>
+
+          <label class="form-label" for="stake">Demo stake</label>
+          <div class="stake-field"><span aria-hidden="true">◈</span><input id="stake" type="number" min="1" max="1000" step="1" value="10" inputmode="numeric" aria-describedby="stake-hint"><span>credits</span></div>
+          <span id="stake-hint" class="responsible-note stake-hint">Enter a whole number from 1 to your available balance.</span>
+
+          <div class="slip-summary">
+            <div class="summary-row"><span>Total odds</span><strong id="totalOdds">—</strong></div>
+            <div class="summary-row return-row"><span>Potential return</span><strong id="return">—</strong></div>
+          </div>
+          <button class="action-button place-button" id="place-bet" type="button">PLACE DEMO BET</button>
+          <button class="action-button clear-button" id="clear-slip" type="button">Clear slip</button>
+          <p class="slip-message" id="message" role="status" aria-live="polite"></p>
+          <p class="responsible-note">Practice interface only. No real bet is placed and no payout is possible.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="how-card" id="how-panel" role="tabpanel" aria-labelledby="how-tab" hidden>
+      <h2 id="how-heading" tabindex="-1">How the demo works</h2>
+      <p class="how-intro">Try the match-pick flow using fictional teams, sample odds, and virtual credits.</p>
+      <div class="steps">
+        <article class="step"><span class="step-number">01</span><h3>Choose an outcome</h3><p>Select a home win, draw, or away win from any demo fixture.</p></article>
+        <article class="step"><span class="step-number">02</span><h3>Set your virtual stake</h3><p>Enter a whole-number stake within the demo balance shown above.</p></article>
+        <article class="step"><span class="step-number">03</span><h3>Review your slip</h3><p>Check the combined odds and estimated return, then place a practice ticket.</p></article>
+      </div>
+      <p class="responsible-note how-demo-note">All fixtures and odds are fictional. This demo has no live scores, payment services, real-money betting, or payouts.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner"><span class="footer-brand">SURE BET <span class="footer-tagline">· Football picks demo</span></span><span class="footer-disclaimer">Fictional fixtures · Virtual credits only · No real-money play</span></div>
+  </footer>
+
+  <script>
+    const state = { balance: 1000, picks: [] };
+    const balanceOutput = document.getElementById("balance");
+    const countOutput = document.getElementById("count");
+    const selections = document.getElementById("selections");
+    const stakeInput = document.getElementById("stake");
+    const message = document.getElementById("message");
+    const fixtureTab = document.getElementById("fixtures-tab");
+    const howTab = document.getElementById("how-tab");
+    const fixturePanel = document.getElementById("fixtures-panel");
+    const howPanel = document.getElementById("how-panel");
+
+    function updateSlip() {
+      const totalOdds = state.picks.reduce((total, pick) => total * pick.odds, 1);
+      const stake = Number(stakeInput.value);
+      document.getElementById("totalOdds").textContent = state.picks.length ? totalOdds.toFixed(2) : "—";
+      document.getElementById("return").textContent = state.picks.length && stakeInput.value !== "" && Number.isFinite(stake)
+        ? `${(stake * totalOdds).toFixed(2)} credits`
+        : "—";
+      balanceOutput.textContent = state.balance.toLocaleString();
+      stakeInput.max = String(state.balance);
+    }
+
+    function renderSelections() {
+      countOutput.textContent = String(state.picks.length);
+      countOutput.setAttribute("aria-label", `${state.picks.length} ${state.picks.length === 1 ? "selection" : "selections"}`);
+      selections.replaceChildren();
+
+      if (!state.picks.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        const icon = document.createElement("span");
+        icon.className = "empty-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = "+";
+        empty.append(icon, "Your selections will appear here.");
+        const hint = document.createElement("span");
+        hint.textContent = " Choose an outcome to get started.";
+        empty.append(document.createElement("br"), hint);
+        selections.append(empty);
+      } else {
+        state.picks.forEach((pick, index) => {
+          const item = document.createElement("div");
+          item.className = "slip-pick";
+          const details = document.createElement("div");
+          const match = document.createElement("span");
+          match.className = "pick-match";
+          match.textContent = pick.matchLabel;
+          const outcome = document.createElement("span");
+          outcome.className = "pick-outcome";
+          outcome.textContent = `${pick.outcome} · Odds ${pick.odds.toFixed(2)}`;
+          details.append(match, outcome);
+          const remove = document.createElement("button");
+          remove.className = "remove-pick";
+          remove.type = "button";
+          remove.dataset.removeIndex = String(index);
+          remove.setAttribute("aria-label", `Remove ${pick.matchLabel} selection`);
+          remove.textContent = "×";
+          item.append(details, remove);
+          selections.append(item);
+        });
+      }
+
+      document.querySelectorAll(".odd-button").forEach((button) => {
+        const selected = state.picks.some((pick) => pick.match === button.dataset.match && pick.outcome === button.dataset.outcome);
+        button.classList.toggle("selected", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+      updateSlip();
+    }
+
+    function selectOutcome(button) {
+      const existing = state.picks.findIndex((pick) => pick.match === button.dataset.match);
+      if (existing >= 0) state.picks.splice(existing, 1);
+      state.picks.push({
+        match: button.dataset.match,
+        matchLabel: button.dataset.matchLabel,
+        outcome: button.dataset.outcome,
+        odds: Number(button.dataset.odds)
+      });
+      message.textContent = "";
+      message.classList.remove("error");
+      renderSelections();
+    }
+
+    function showPanel(panel) {
+      const showFixtures = panel === "fixtures";
+      fixturePanel.hidden = !showFixtures;
+      howPanel.hidden = showFixtures;
+      fixtureTab.setAttribute("aria-selected", String(showFixtures));
+      fixtureTab.tabIndex = showFixtures ? 0 : -1;
+      howTab.setAttribute("aria-selected", String(!showFixtures));
+      howTab.tabIndex = showFixtures ? -1 : 0;
+    }
+
+    document.querySelectorAll(".odd-button").forEach((button) => {
+      button.addEventListener("click", () => selectOutcome(button));
+    });
+
+    selections.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-remove-index]");
+      if (!button) return;
+      state.picks.splice(Number(button.dataset.removeIndex), 1);
+      renderSelections();
+    });
+
+    fixtureTab.addEventListener("click", () => showPanel("fixtures"));
+    howTab.addEventListener("click", () => showPanel("how"));
+    document.querySelector(".header-nav").addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      const nextTab = event.target === fixtureTab ? howTab : fixtureTab;
+      showPanel(nextTab === fixtureTab ? "fixtures" : "how");
+      nextTab.focus();
+    });
+    document.querySelector("[data-open-how]").addEventListener("click", () => {
+      showPanel("how");
+      document.getElementById("how-heading").focus();
+      document.getElementById("how-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    document.querySelector(".hero-link.primary").addEventListener("click", () => showPanel("fixtures"));
+    stakeInput.addEventListener("input", updateSlip);
+
+    document.getElementById("clear-slip").addEventListener("click", () => {
+      state.picks = [];
+      message.textContent = "";
+      message.classList.remove("error");
+      renderSelections();
+    });
+
+    document.getElementById("place-bet").addEventListener("click", () => {
+      const stake = Number(stakeInput.value);
+      if (!state.picks.length) {
+        message.textContent = "Choose at least one match outcome before placing a demo bet.";
+        message.classList.add("error");
+        return;
+      }
+      if (!Number.isInteger(stake) || stake < 1 || stake > state.balance) {
+        message.textContent = `Enter a whole-number stake between 1 and ${state.balance} credits.`;
+        message.classList.add("error");
+        return;
+      }
+      state.balance -= stake;
+      state.picks = [];
+      message.textContent = "Demo ticket placed. This practice ticket has no real result or payout.";
+      message.classList.remove("error");
+      renderSelections();
+    });
+
+    renderSelections();
+  </script>
 </body>
 </html>
